@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saffron & Spice — Restaurant</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="header" id="top">
+      <nav class="nav container">
+        <a class="logo" href="#top" aria-label="Home">
+          <span class="logo-mark">S</span>
+          <span class="logo-text">Saffron & Spice</span>
+        </a>
+
+        <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reserve">Reserve</a></li>
+          <li><a href="#cart" class="pill">Cart <span id="cartCount">0</span></a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <p class="badge">Fresh • Local • Warm Hospitality</p>
+            <h1>Flavor you’ll remember.</h1>
+            <p class="subtext">
+              Modern comfort food with Nepali-inspired spices. Dine in, takeout, or reserve a table in seconds.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#menu">Explore Menu</a>
+              <a class="btn" href="#reserve">Reserve Table</a>
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <div class="stat-num">4.8★</div>
+                <div class="stat-label">Average rating</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">15–25</div>
+                <div class="stat-label">Minutes delivery</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">Halal-friendly options</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card" role="img" aria-label="Restaurant food showcase card">
+            <div class="hero-card-inner">
+              <h3>Today’s Special</h3>
+              <p class="muted">Chef’s momo platter + house sauce</p>
+              <div class="special-row">
+                <span class="price">$14.99</span>
+                <button class="btn small primary" id="addSpecialBtn">Add to cart</button>
+              </div>
+              <div class="divider"></div>
+              <p class="muted tiny">
+                Tip: Use the menu below to add items. Your cart updates instantly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="menu">
+        <div class="container">
+          <div class="section-head">
+            <h2>Menu</h2>
+            <div class="controls">
+              <input id="searchInput" class="input" type="search" placeholder="Search dishes…" />
+              <select id="categorySelect" class="input">
+                <option value="all">All</option>
+                <option value="starters">Starters</option>
+                <option value="mains">Mains</option>
+                <option value="drinks">Drinks</option>
+                <option value="dessert">Dessert</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="menuGrid" class="grid"></div>
+        </div>
+      </section>
+
+      <section class="section alt" id="about">
+        <div class="container about">
+          <div>
+            <h2>About us</h2>
+            <p class="muted">
+              We’re a small team that loves bold spices and simple, clean ingredients.
+              Our dishes are inspired by Nepali comfort food—made for everyone.
+            </p>
+            <ul class="list">
+              <li>✔ Freshly prepared daily</li>
+              <li>✔ Vegetarian options</li>
+              <li>✔ Friendly service</li>
+            </ul>
+          </div>
+
+          <div class="about-card">
+            <h3>Hours</h3>
+            <p class="muted">Mon–Fri: 11am–10pm</p>
+            <p class="muted">Sat–Sun: 12pm–11pm</p>
+            <div class="divider"></div>
+            <h3>Location</h3>
+            <p class="muted">Charlotte, NC</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="cart">
+        <div class="container cart">
+          <div class="section-head">
+            <h2>Your cart</h2>
+            <button class="btn small" id="clearCartBtn">Clear</button>
+          </div>
+
+          <div class="cart-grid">
+            <div class="cart-items" id="cartItems"></div>
+
+            <aside class="summary">
+              <h3>Summary</h3>
+              <div class="summary-row">
+                <span class="muted">Items</span>
+                <span id="summaryItems">0</span>
+              </div>
+              <div class="summary-row">
+                <span class="muted">Subtotal</span>
+                <span id="summarySubtotal">$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span class="muted">Estimated tax (7%)</span>
+                <span id="summaryTax">$0.00</span>
+              </div>
+              <div class="divider"></div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <span id="summaryTotal">$0.00</span>
+              </div>
+
+              <button class="btn primary full" id="checkoutBtn">Checkout</button>
+              <p class="tiny muted">
+                Demo checkout (no real payment). Good for your GitHub portfolio.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt" id="reserve">
+        <div class="container">
+          <div class="section-head">
+            <h2>Reserve a table</h2>
+            <p class="muted">Fill this form. You’ll get a confirmation message below.</p>
+          </div>
+
+          <form class="form" id="reserveForm" novalidate>
+            <div class="form-row">
+              <label>
+                Name
+                <input class="input" id="name" type="text" placeholder="Your name" required />
+              </label>
+              <label>
+                Phone
+                <input class="input" id="phone" type="tel" placeholder="(555) 123-4567" required />
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Date
+                <input class="input" id="date" type="date" required />
+              </label>
+              <label>
+                Time
+                <input class="input" id="time" type="time" required />
+              </label>
+              <label>
+                Guests
+                <input class="input" id="guests" type="number" min="1" max="12" value="2" required />
+              </label>
+            </div>
+
+            <label>
+              Notes (optional)
+              <textarea class="input" id="notes" rows="3" placeholder="Allergies, birthday, seating…"></textarea>
+            </label>
+
+            <button class="btn primary" type="submit">Confirm reservation</button>
+            <p class="notice" id="reserveMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-row">
+        <p class="muted">© <span id="year"></span> Saffron & Spice</p>
+        <a class="muted" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
